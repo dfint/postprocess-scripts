@@ -4,7 +4,8 @@
       "name": "path",
       "module_folder_name": "init",
       "sources": {
-        "common": "./src/common"
+        "common": "./src/common",
+        "ru": "./src/ru"
       }
     },
     "excludes": [

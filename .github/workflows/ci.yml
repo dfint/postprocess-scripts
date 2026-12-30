@@ -18,8 +18,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.4 liblua5.4-dev luarocks
-          sudo luarocks install busted
-          sudo luarocks install luacheck
+          sudo luarocks --lua-version=5.4 install busted
+          sudo luarocks --lua-version=5.4 install luacheck
 
       - name: Install darklua
         uses: taiki-e/install-action@v2
@@ -30,7 +30,7 @@ jobs:
         run: luacheck src
 
       - name: Run busted specs
-        run: busted
+        run: busted --lua=lua5.4
 
       - name: Bundle scripts with darklua
         run: |
