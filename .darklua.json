@@ -1,4 +1,8 @@
 {
+  "generator": "readable",
+  "rules": [
+    "remove_types"
+  ],
   "bundle": {
     "require_mode": {
       "name": "path",
