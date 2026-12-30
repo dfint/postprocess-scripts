@@ -25,9 +25,11 @@ jobs:
           sudo luarocks --lua-version=5.4 install luacheck
 
       - name: Install darklua
-        uses: taiki-e/install-action@v2
-        with:
-          tool: darklua
+        run: |
+          curl -fsSL https://github.com/seaofvoices/darklua/releases/latest/download/darklua-linux-x86_64.zip -o /tmp/darklua.zip
+          sudo unzip -ojq /tmp/darklua.zip -d /usr/local/bin
+          sudo chmod +x /usr/local/bin/darklua
+          rm -f /tmp/darklua.zip
 
       - name: Lint with luacheck
         run: luacheck src
