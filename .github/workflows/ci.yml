@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  test-and-bundle:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lua, luarocks, busted, luacheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4 liblua5.4-dev luarocks
+          sudo luarocks install busted
+          sudo luarocks install luacheck
+
+      - name: Install darklua
+        uses: taiki-e/install-action@v2
+        with:
+          tool: darklua
+
+      - name: Lint with luacheck
+        run: luacheck src
+
+      - name: Run busted specs
+        run: busted
+
+      - name: Bundle scripts with darklua
+        run: |
+          mkdir -p dist
+          for entry in src/*/init.lua; do
+            lang="$(basename "$(dirname "$entry")")"
+            if [ "$lang" = "common" ]; then
+              continue
+            fi
+            darklua process "$entry" "dist/${lang}.lua"
+            lua5.4 -e "assert(loadfile('dist/${lang}.lua'))()"
+          done
