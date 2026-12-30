@@ -7,6 +7,9 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   test-and-bundle:
     runs-on: ubuntu-latest
@@ -35,6 +38,7 @@ jobs:
       - name: Bundle scripts with darklua
         run: |
           mkdir -p dist
+          rm -f dist/*.lua
           for entry in src/*/init.lua; do
             lang="$(basename "$(dirname "$entry")")"
             if [ "$lang" = "common" ]; then
@@ -43,3 +47,12 @@ jobs:
             darklua process "$entry" "dist/${lang}.lua"
             lua5.4 -e "assert(loadfile('dist/${lang}.lua'))()"
           done
+
+      - name: Commit bundled scripts
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: EndBug/add-and-commit@v11.1.1
+        with:
+          author_name: github-actions[bot]
+          author_email: 41898282+github-actions[bot]@users.noreply.github.com
+          add: dist
+          message: "chore: update bundled scripts"
