@@ -2,7 +2,18 @@ local text_utils = require("common/text")
 
 local M = {}
 
+local PRONOUN_WORKAROUNDS = {
+  { "He", "Он" },
+  { "he", "он" },
+  { "She", "Она" },
+  { "she", "она" },
+}
+
 local REPLACEMENTS = {
+  { "Он не имеет", "У него нет" },
+  { "он не имеет", "у него нет" },
+  { "Она не имеет", "У неё нет" },
+  { "она не имеет", "у неё нет" },
   { "Он имеет", "У него" },
   { "он имеет", "у него" },
   { "Она имеет", "У неё" },
@@ -28,8 +39,8 @@ local function is_valid_boundary(sentence, start_pos, after_pos)
   return true
 end
 
-local function transform_sentence(sentence)
-  for _, pair in ipairs(REPLACEMENTS) do
+local function apply_replacements(sentence, pairs)
+  for _, pair in ipairs(pairs) do
     local target, replacement = pair[1], pair[2]
     sentence = sentence:gsub("()" .. target .. "()", function(start_pos, after_pos)
       if is_valid_boundary(sentence, start_pos, after_pos) then
@@ -40,8 +51,22 @@ local function transform_sentence(sentence)
   return sentence
 end
 
+local function transform_sentence(sentence)
+  if sentence:find("he", 1, true) or sentence:find("He", 1, true) then
+    sentence = apply_replacements(sentence, PRONOUN_WORKAROUNDS)
+  end
+  if sentence:find("имеет", 1, true) then
+    sentence = apply_replacements(sentence, REPLACEMENTS)
+  end
+  return sentence
+end
+
 function M.fix_sentences(text)
-  if not text:find("имеет", 1, true) then
+  if
+    not text:find("имеет", 1, true)
+    and not text:find("he", 1, true)
+    and not text:find("He", 1, true)
+  then
     return text
   end
 
