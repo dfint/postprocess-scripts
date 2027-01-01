@@ -97,4 +97,32 @@ function M.fix_stockpile_plural(text)
   return pluralize_stem(stem)
 end
 
+local function year_form(n)
+  local mod100 = n % 100
+  if mod100 >= 11 and mod100 <= 14 then
+    return "лет"
+  end
+  local mod10 = n % 10
+  if mod10 == 1 then
+    return "год"
+  elseif mod10 >= 2 and mod10 <= 4 then
+    return "года"
+  end
+  return "лет"
+end
+
+function M.fix_year_plurals(text)
+  if not text:find("Годs", 1, true) and not text:find("годs", 1, true) then
+    return text
+  end
+
+  local function replace_match(num, space)
+    return num .. space .. year_form(tonumber(num))
+  end
+
+  text = text:gsub("(%d+)(%s+)Годs%f[%s%p%z]", replace_match)
+  text = text:gsub("(%d+)(%s+)годs%f[%s%p%z]", replace_match)
+  return text
+end
+
 return M
