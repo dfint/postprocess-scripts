@@ -10,11 +10,7 @@ local REPLACEMENTS = {
 }
 
 local function is_word_char(cp)
-  return text_utils.is_cyrillic(cp)
-    or (cp >= 0x41 and cp <= 0x5A)
-    or (cp >= 0x61 and cp <= 0x7A)
-    or (cp >= 0x30 and cp <= 0x39)
-    or cp == 0x5F
+  return text_utils.is_cyrillic(cp) or text_utils.is_ascii_alnum(cp)
 end
 
 local function is_valid_boundary(sentence, start_pos, after_pos)
