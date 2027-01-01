@@ -26,7 +26,7 @@ local text_utils = __DARKLUA_BUNDLE_MODULES.a()
 local M = {}
 
 local EXACT_OVERRIDES = {
-  ["Щитs/bucklers"] = "Щиты/баклеры",
+  ["Щитs/баклерs"] = "Щиты/баклеры",
 }
 
 local IRREGULAR_PLURALS = {

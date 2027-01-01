@@ -3,7 +3,7 @@ local text_utils = require("common/text")
 local M = {}
 
 local EXACT_OVERRIDES = {
-  ["Щитs/bucklers"] = "Щиты/баклеры",
+  ["Щитs/баклерs"] = "Щиты/баклеры",
 }
 
 local IRREGULAR_PLURALS = {
